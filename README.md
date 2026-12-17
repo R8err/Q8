@@ -1,4 +1,4 @@
-# Q8 — game asset compression by R8err
+# Q8 - game asset compression by R8err
 
 **Built for games. Not just bytes.**
 
