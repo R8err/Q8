@@ -2,7 +2,7 @@
 
 All figures come from the delivered Q8 SDK on Linux x86-64, one thread, in memory. Rivals are official LZ4 1.9.4 and Zstandard 1.5.7 (levels 3 and 19), and zlib level 6. Sizes are complete stored files. A result is counted only after the restored output matches the original byte for byte.
 
-## 1. Game asset corpus — 56 files, 191.55 MB
+## 1. Game asset corpus - 56 files, 191.55 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by | Q8 decode | Rival decode | Decode lead |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 | Ra Tuned | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 
-**Bistro — base colour textures** - 18 files, 55.93 MB
+**Bistro - base colour textures** - 18 files, 55.93 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
