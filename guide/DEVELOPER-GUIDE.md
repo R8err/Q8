@@ -97,10 +97,10 @@ if (q8_set_allocator(&a) != 0) { /* refused, see below */ }
 
 What goes through the hook:
 
-- **Linux, Android, ARM64 shared builds** — Zstandard contexts, DN8 dictionaries and the core engine's working memory (through a library-local bridge that never replaces the game's own global `new`/`delete`).
-- **Windows `q8.dll`** — the same, including engine working memory.
-- **Static builds** — Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
-- **Not routed** — the profile registry's small bookkeeping.
+- **Linux, Android, ARM64 shared builds** - Zstandard contexts, DN8 dictionaries and the core engine's working memory (through a library-local bridge that never replaces the game's own global `new`/`delete`).
+- **Windows `q8.dll`** - the same, including engine working memory.
+- **Static builds** - Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
+- **Not routed** - the profile registry's small bookkeeping.
 
 Rules:
 
@@ -158,7 +158,7 @@ Measured in-memory decode of one 10 MB file in Node (wasm32, current scalar buil
 
 Planned: a SIMD128 build. Modern browsers (Chrome, Edge, Firefox, Safari 16.4+) support 128-bit WebAssembly vector instructions, which the engine's existing 128-bit paths can use. This is expected to raise Osiris and Ra decode substantially, but it has not been built or measured yet.
 
-Recommended loader once both builds ship — detect SIMD support and fall back automatically:
+Recommended loader once both builds ship - detect SIMD support and fall back automatically:
 
 ```js
 const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
