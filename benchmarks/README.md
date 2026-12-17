@@ -20,7 +20,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 
 ### By asset set
 
-**KTX & HDR texture samples** — 16 files, 31.72 MB
+**KTX & HDR texture samples** - 16 files, 31.72 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -34,7 +34,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 | Ra Tuned | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 
-**Bistro — base colour textures** — 18 files, 55.93 MB
+**Bistro — base colour textures** - 18 files, 55.93 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -48,7 +48,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 18.59 MB | 20.34 MB | **8.58%** |
 | Ra Tuned | Zstd-19 | 18.59 MB | 20.34 MB | **8.58%** |
 
-**Bistro — normal maps** — 16 files, 89.48 MB
+**Bistro - normal maps** - 16 files, 89.48 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -62,7 +62,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 39.52 MB | 41.95 MB | **5.78%** |
 | Ra Tuned | Zstd-19 | 39.52 MB | 41.95 MB | **5.78%** |
 
-**Sponza — unseen holdout scene** — 6 files, 14.43 MB
+**Sponza - unseen holdout scene** - 6 files, 14.43 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -76,7 +76,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 7.08 MB | 7.82 MB | **9.49%** |
 | Ra Tuned | Zstd-19 | 7.08 MB | 7.82 MB | **9.49%** |
 
-## 2. Silesia reference corpus — 12 files, 211.94 MB
+## 2. Silesia reference corpus - 12 files, 211.94 MB
 
 | Codec | Stored size | Space saved | Decode | Against | Smaller by | Decode lead |
 |---|---:|---:|---:|---|---:|---:|
