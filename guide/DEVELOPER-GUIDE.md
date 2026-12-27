@@ -2,9 +2,9 @@
 
 Q8 is a C/C++ compression SDK for game assets. It has three tiers, each measured against the codec it replaces:
 
-- **Horus (Stream)** — replaces LZ4. Real-time streaming from SSD or network into memory.
-- **Osiris (Balanced)** — replaces Zstandard level 3. Asset packages and level loads.
-- **Ra (Archive)** — replaces Zstandard level 19. Distribution builds, patches and cold storage.
+- **Horus (Stream)** - replaces LZ4. Real-time streaming from SSD or network into memory.
+- **Osiris (Balanced)** - replaces Zstandard level 3. Asset packages and level loads.
+- **Ra (Archive)** - replaces Zstandard level 19. Distribution builds, patches and cold storage.
 
 Each tier has three presets: **Quick** (faster encoding for development and CI builds), **Dense** (the default) and **Tuned** (opt-in asset-specific searches).
 
@@ -98,9 +98,9 @@ if (q8_set_allocator(&a) != 0) { /* refused, see below */ }
 What goes through the hook:
 
 - **Linux, Android, ARM64 shared builds** — Zstandard contexts, DN8 dictionaries and the core engine's working memory (through a library-local bridge that never replaces the game's own global `new`/`delete`).
-- **Windows `q8.dll`** — the same, including engine working memory.
-- **Static builds** — Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
-- **Not routed** — the profile registry's small bookkeeping.
+- **Windows `q8.dll`** - the same, including engine working memory.
+- **Static builds** - Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
+- **Not routed** - the profile registry's small bookkeeping.
 
 Rules:
 
@@ -152,7 +152,7 @@ Profile identity and the restored data's SHA-256 are always checked.
 Two builds are produced from the same engine, and both write byte-identical files to native builds:
 
 - **wasm32 (default)** — runs everywhere, including Safari on iPhone, iPad and Mac.
-- **wasm64** — for browsers with Memory64 support that need more than 4 GB of memory.
+- **wasm64** - for browsers with Memory64 support that need more than 4 GB of memory.
 
 Measured in-memory decode of one 10 MB file in Node (wasm32, current scalar build): Horus about 6,000 MB/s stream; Osiris about 440 MB/s; Ra about 380 MB/s. Horus beats LZ4 in the same environment on size and decode speed. Osiris and Ra still beat Zstandard on size in the browser, but on decode speed they range from slower to faster depending on the file, because the current web build does not use vector instructions.
 
