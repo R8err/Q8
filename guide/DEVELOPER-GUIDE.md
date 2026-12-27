@@ -151,7 +151,7 @@ Profile identity and the restored data's SHA-256 are always checked.
 
 Two builds are produced from the same engine, and both write byte-identical files to native builds:
 
-- **wasm32 (default)** — runs everywhere, including Safari on iPhone, iPad and Mac.
+- **wasm32 (default)** - runs everywhere, including Safari on iPhone, iPad and Mac.
 - **wasm64** - for browsers with Memory64 support that need more than 4 GB of memory.
 
 Measured in-memory decode of one 10 MB file in Node (wasm32, current scalar build): Horus about 6,000 MB/s stream; Osiris about 440 MB/s; Ra about 380 MB/s. Horus beats LZ4 in the same environment on size and decode speed. Osiris and Ra still beat Zstandard on size in the browser, but on decode speed they range from slower to faster depending on the file, because the current web build does not use vector instructions.
