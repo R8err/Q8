@@ -1,4 +1,4 @@
-# Q8 - game asset compression by R8err
+# Q8 — game asset compression by R8err
 
 **Built for games. Not just bytes.**
 
@@ -10,6 +10,7 @@ This repository holds **documentation and benchmark results**. Q8 is a commercia
 - Developer guide: [guide/DEVELOPER-GUIDE.md](guide/DEVELOPER-GUIDE.md) · https://r8err.com/guide
 - Benchmarks: [benchmarks/](benchmarks/README.md) · https://r8err.com/benchmarks
 - Per-file results: https://r8err.com/sandbox
+- Verify it yourself: [verify/](verify/README.md) · https://r8err.com/verify
 - Licensing: https://r8err.com/licensing · hello@r8err.com
 
 ## Three modes
@@ -87,17 +88,15 @@ The [developer guide](guide/DEVELOPER-GUIDE.md) covers memory, threading, DN8 pr
 
 ## Licensing
 
-| Studio | Price |
-|---|---|
-| Indie, under US$250k a year | **Free**, unlimited titles |
-| Mid-size studio | **US$800 per title**, one-time |
-| Large studio | **US$5,000 per title**, one-time |
+Q8 is free for studios earning under US$250k a year. Studio, multi-title and studio-wide licences are quoted on request; every platform is included and there are no royalties.
 
-Every platform is included and there are no royalties. Request a licence at https://r8err.com/licensing.
+R8err is also open to an exclusive strategic acquisition of the Q8 technology. Qualified organisations can request a 14-day evaluation SDK under a mutual NDA.
+
+Start at https://r8err.com/licensing.
 
 ## Benchmark your own assets
 
-[benchmarks/baseline.py](benchmarks/baseline.py) measures LZ4, Zstandard 3, Zstandard 19 and zlib on any folder with the same method used here, and writes a CSV. Run it on your build, then request an evaluation at https://r8err.com/licensing to get the matching Q8 and DN8 figures for the same files.
+[benchmarks/baseline.py](benchmarks/baseline.py) measures LZ4, Zstandard 3, Zstandard 19 and zlib on any folder with a simple in-memory measurement loop, and writes a CSV. Run it on your build, then request an evaluation at https://r8err.com/licensing to get the matching Q8 and DN8 figures for the same files.
 
 ## Contact
 

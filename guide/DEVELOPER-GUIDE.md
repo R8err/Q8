@@ -2,9 +2,9 @@
 
 Q8 is a C/C++ compression SDK for game assets. It has three tiers, each measured against the codec it replaces:
 
-- **Horus (Stream)** - replaces LZ4. Real-time streaming from SSD or network into memory.
-- **Osiris (Balanced)** - replaces Zstandard level 3. Asset packages and level loads.
-- **Ra (Archive)** - replaces Zstandard level 19. Distribution builds, patches and cold storage.
+- **Horus (Stream)** — replaces LZ4. Real-time streaming from SSD or network into memory.
+- **Osiris (Balanced)** — replaces Zstandard level 3. Asset packages and level loads.
+- **Ra (Archive)** — replaces Zstandard level 19. Distribution builds, patches and cold storage.
 
 Each tier has three presets: **Quick** (faster encoding for development and CI builds), **Dense** (the default) and **Tuned** (opt-in asset-specific searches).
 
@@ -97,10 +97,10 @@ if (q8_set_allocator(&a) != 0) { /* refused, see below */ }
 
 What goes through the hook:
 
-- **Linux, Android, ARM64 shared builds** - Zstandard contexts, DN8 dictionaries and the core engine's working memory (through a library-local bridge that never replaces the game's own global `new`/`delete`).
-- **Windows `q8.dll`** - the same, including engine working memory.
-- **Static builds** - Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
-- **Not routed** - the profile registry's small bookkeeping.
+- **Linux, Android, ARM64 shared builds** — Zstandard contexts, DN8 dictionaries and the core engine's working memory (through a library-local bridge that never replaces the game's own global `new`/`delete`).
+- **Windows `q8.dll`** — the same, including engine working memory.
+- **Static builds** — Zstandard contexts and dictionaries go through the hook; the core engine uses the game's own global `operator new`, so it already follows the game's memory manager.
+- **Not routed** — the profile registry's small bookkeeping.
 
 Rules:
 
@@ -151,14 +151,14 @@ Profile identity and the restored data's SHA-256 are always checked.
 
 Two builds are produced from the same engine, and both write byte-identical files to native builds:
 
-- **wasm32 (default)** - runs everywhere, including Safari on iPhone, iPad and Mac.
-- **wasm64** - for browsers with Memory64 support that need more than 4 GB of memory.
+- **wasm32 (default)** — runs everywhere, including Safari on iPhone, iPad and Mac.
+- **wasm64** — for browsers with Memory64 support that need more than 4 GB of memory.
 
 Measured in-memory decode of one 10 MB file in Node (wasm32, current scalar build): Horus about 6,000 MB/s stream; Osiris about 440 MB/s; Ra about 380 MB/s. Horus beats LZ4 in the same environment on size and decode speed. Osiris and Ra still beat Zstandard on size in the browser, but on decode speed they range from slower to faster depending on the file, because the current web build does not use vector instructions.
 
 Planned: a SIMD128 build. Modern browsers (Chrome, Edge, Firefox, Safari 16.4+) support 128-bit WebAssembly vector instructions, which the engine's existing 128-bit paths can use. This is expected to raise Osiris and Ra decode substantially, but it has not been built or measured yet.
 
-Recommended loader once both builds ship - detect SIMD support and fall back automatically:
+Recommended loader once both builds ship — detect SIMD support and fall back automatically:
 
 ```js
 const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
@@ -184,3 +184,14 @@ MSVC builds of the Windows DLL have not been tested; the verified Windows build 
 - The SDK is for trusted, authenticated game assets. Checked decode detects corruption, but decoding hostile input is not claimed safe.
 - Old Q8G1 and Q8G2 frames still decode. New frames are Q8G3.
 - Encoding is deterministic: the same input and preset produce the same bytes on every platform.
+
+## 10. Long-term access to your files
+
+A shipped game must keep loading for as long as people play it. Q8 does not depend on R8err to do that.
+
+- **Fully offline.** The SDK makes no network calls and has no licence server, activation step or expiry date. A library built into your game keeps restoring files exactly as shipped.
+- **Decoder source code.** Every licence includes the source code for the decoder. Check it into your own repository so you can audit it and rebuild it for future compilers and platforms without needing anything from us.
+- **Older files keep working.** Files written by earlier releases (`Q8G1`, `Q8G2`) restore through the same `q8_decompress` call as current `Q8G3` files.
+- **Same bytes everywhere.** The same input and settings produce the same file on every supported platform, so a package built today can be reproduced and checked later.
+
+Recommended practice: store the exact SDK package and decoder source you shipped with alongside your game's source, together with any trained profiles your files need. A file that names a profile cannot be restored without that profile.

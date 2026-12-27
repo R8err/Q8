@@ -2,7 +2,7 @@
 
 All figures come from the delivered Q8 SDK on Linux x86-64, one thread, in memory. Rivals are official LZ4 1.9.4 and Zstandard 1.5.7 (levels 3 and 19), and zlib level 6. Sizes are complete stored files. A result is counted only after the restored output matches the original byte for byte.
 
-## 1. Game asset corpus - 56 files, 191.55 MB
+## 1. Game asset corpus — 56 files, 191.55 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by | Q8 decode | Rival decode | Decode lead |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 
 ### By asset set
 
-**KTX & HDR texture samples** - 16 files, 31.72 MB
+**KTX & HDR texture samples** — 16 files, 31.72 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -34,7 +34,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 | Ra Tuned | Zstd-19 | 29.74 MB | 29.88 MB | **0.47%** |
 
-**Bistro - base colour textures** - 18 files, 55.93 MB
+**Bistro — base colour textures** — 18 files, 55.93 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -48,7 +48,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 18.59 MB | 20.34 MB | **8.58%** |
 | Ra Tuned | Zstd-19 | 18.59 MB | 20.34 MB | **8.58%** |
 
-**Bistro - normal maps** - 16 files, 89.48 MB
+**Bistro — normal maps** — 16 files, 89.48 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -62,7 +62,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 39.52 MB | 41.95 MB | **5.78%** |
 | Ra Tuned | Zstd-19 | 39.52 MB | 41.95 MB | **5.78%** |
 
-**Sponza - unseen holdout scene** - 6 files, 14.43 MB
+**Sponza — unseen holdout scene** — 6 files, 14.43 MB
 
 | Preset | Replaces | Q8 size | Rival size | Smaller by |
 |---|---|---:|---:|---:|
@@ -76,7 +76,7 @@ Decode is the streaming path for verified packages. Data: [q8-game-corpus-result
 | Ra Dense | Zstd-19 | 7.08 MB | 7.82 MB | **9.49%** |
 | Ra Tuned | Zstd-19 | 7.08 MB | 7.82 MB | **9.49%** |
 
-## 2. Silesia reference corpus - 12 files, 211.94 MB
+## 2. Silesia reference corpus — 12 files, 211.94 MB
 
 | Codec | Stored size | Space saved | Decode | Against | Smaller by | Decode lead |
 |---|---:|---:|---:|---|---:|---:|
@@ -110,4 +110,4 @@ pip install lz4 zstandard
 python3 baseline.py path/to/your/assets results.csv
 ```
 
-The script uses the same method as the tables above (one pass to compress, best of three to decompress, exact-restore check) and writes one row per file and codec. Send the CSV with an evaluation request at https://r8err.com/licensing and we return the Q8 and DN8 rows for the same files.
+The script uses Python bindings (one pass to compress, best of three to decompress, exact-restore check); the recorded native SDK run uses seven alternating warmed decode passes, so compare stored sizes directly, not absolute speed from these different loops and writes one row per file and codec. Send the CSV with an evaluation request at https://r8err.com/licensing and we return the Q8 and DN8 rows for the same files.
